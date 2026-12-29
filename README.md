@@ -1,6 +1,6 @@
 # Agent Skills
 
-Reusable skills for Zed, Claude Code, Cursor, and Codex to enforce codebase guardrails, strip AI slop from prose and code, and apply typographic discipline to UI.
+Reusable skills for Zed, Claude Code, Cursor, and Codex to enforce codebase guardrails, strip AI slop from prose and code, apply typographic discipline to UI, and scale coding agent throughput.
 
 ## Install
 
@@ -14,6 +14,7 @@ Or install a single skill:
 npx skills add rissalhedna/skills --skill agentify-codebase
 npx skills add rissalhedna/skills --skill desloppify
 npx skills add rissalhedna/skills --skill typographic-discipline
+npx skills add rissalhedna/skills --skill scale-coding-agents
 ```
 
 ## Skills
@@ -23,6 +24,7 @@ npx skills add rissalhedna/skills --skill typographic-discipline
 | [`agentify-codebase`](#1-agentify-codebase) | Sub-100ms AST/pattern gates, one-way module-size ratchets, machine-verified docs checks, monolith decomposition plans, and agent cost/caching workflows. | [`skills/agentify-codebase/SKILL.md`](skills/agentify-codebase/SKILL.md) |
 | [`desloppify`](#2-desloppify) | Audit and remove LLM tells, synthetic prose patterns, dead abstractions, and UI/copy bloat across manuscripts, docs, and source code. | [`skills/desloppify/SKILL.md`](skills/desloppify/SKILL.md) |
 | [`typographic-discipline`](#3-typographic-discipline) | 14 checkable rules for typographic hierarchy, spatial grouping, focal points, button discipline, orphan-wrap protection, and micro-typography cleanup on any UI surface. | [`skills/typographic-discipline/SKILL.md`](skills/typographic-discipline/SKILL.md) |
+| [`scale-coding-agents`](#4-scale-coding-agents) | Scale coding agent throughput with low revert rates via deterministic guardrails, footgun isolation, verification artifacts, and gated outer-loop automation. | [`skills/scale-coding-agents/SKILL.md`](skills/scale-coding-agents/SKILL.md) |
 
 ---
 
@@ -74,6 +76,14 @@ See [`skills/desloppify/SKILL.md`](skills/desloppify/SKILL.md) and [`skills/desl
 | ![Rule 7: Protect phrases from orphan wraps](assets/typographic-slides/rule-07.webp) | |
 
 All 14 rules (including measure cap, inverse leading, optical tracking, `tabular-nums`, de-boxing, cap-height icon alignment, and micro-typography): [`skills/typographic-discipline/SKILL.md`](skills/typographic-discipline/SKILL.md).
+
+---
+
+## 4. `scale-coding-agents`
+
+Scales AI coding agent throughput without accumulating slop, review bottlenecks, or regressions—replacing blind trust and growing prose instructions with deterministic codebase constraints, isolated footgun APIs, automated verification artifacts, and gated outer-loop workflows.
+
+See [`skills/scale-coding-agents/SKILL.md`](skills/scale-coding-agents/SKILL.md), [`guardrail-patterns.md`](skills/scale-coding-agents/references/guardrail-patterns.md), and [`verification-ladder.md`](skills/scale-coding-agents/references/verification-ladder.md).
 
 ---
 
