@@ -1,0 +1,42 @@
+#!/bin/sh
+# Fast staged-index pre-commit hook (install via: git config core.hooksPath .githooks)
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+# 1. Frontend staged snapshot check (isolates index from unstaged working-tree edits)
+if ! git diff --cached --quiet -- web/; then
+    snapshot=$(mktemp -d "${TMPDIR:-/tmp}/pre-commit-web.XXXXXX")
+    trap 'rm -rf "$snapshot"' 0
+    trap 'exit 1' HUP INT TERM
+    git ls-files -z -- web/ > "$snapshot/paths"
+    git checkout-index --ignore-skip-worktree-bits -z --stdin --prefix="$snapshot/" < "$snapshot/paths"
+    [ -d "$root/web/node_modules" ] && ln -s "$root/web/node_modules" "$snapshot/web/node_modules"
+
+    echo "Pre-commit: running frontend pattern & lint gates on staged index."
+    (
+        cd "$snapshot/web"
+        node scripts/check-patterns.mjs --self-test
+        node scripts/check-patterns.mjs
+        bun run lint
+    )
+fi
+
+# 2. Backend static checks when Python files are staged
+if git diff --cached --name-only -- api/ | grep -q '\.py$'; then
+    echo "Pre-commit: running backend format, lint, and architecture gates."
+    (
+        cd "$root/api"
+        uv run --extra dev ruff format --check app tests scripts
+        uv run --extra dev ruff check app tests scripts
+        uv run python scripts/check_architecture.py --self-test
+        uv run python scripts/check_architecture.py
+    )
+fi
+
+# 3. Agent-context & documentation integrity check
+if ! git diff --cached --quiet -- docs/ AGENTS.md web/AGENTS.md CONTRIBUTING.md web/app/routes/; then
+    echo "Pre-commit: verifying agent context & doc references."
+    python3 scripts/check-docs.py
+fi
