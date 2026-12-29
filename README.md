@@ -11,6 +11,7 @@ npx skills add rissalhedna/skills
 npx skills add rissalhedna/skills --skill agentify-codebase
 npx skills add rissalhedna/skills --skill desloppify
 npx skills add rissalhedna/skills --skill typographic-discipline
+npx skills add rissalhedna/skills --skill scale-coding-agents
 ```
 
 ## Skills
@@ -20,6 +21,7 @@ npx skills add rissalhedna/skills --skill typographic-discipline
 | `agentify-codebase` | Sub-100ms AST/pattern gates, one-way module-size ratchets, machine-verified docs checks, monolith decomposition plans, and agent cost/caching workflows. | [`skills/agentify-codebase/SKILL.md`](skills/agentify-codebase/SKILL.md) |
 | `desloppify` | Audit and remove LLM tells, synthetic prose patterns, dead abstractions, and UI/copy bloat across manuscripts, docs, and source code. | [`skills/desloppify/SKILL.md`](skills/desloppify/SKILL.md) |
 | `typographic-discipline` | 14 checkable rules for typographic hierarchy, spatial grouping, focal points, button discipline, orphan-wrap protection, and micro-typography cleanup on any UI surface. | [`skills/typographic-discipline/SKILL.md`](skills/typographic-discipline/SKILL.md) |
+| `scale-coding-agents` | Inverse Trust Pyramid playbook: framework/boundary guardrails, lint-first weed sweeps, anti-rationalization comment bans, runtime/TLA+/Lean verification, and gated outer-loop automation. | [`skills/scale-coding-agents/SKILL.md`](skills/scale-coding-agents/SKILL.md) |
 
 ## Before & After (`typographic-discipline`)
 
